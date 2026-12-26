@@ -1,0 +1,8 @@
+/* Apply only to our own marked descendants of the verified composer overlay. */
+body:has(button[data-composer-navigation-target="add-context"][aria-expanded="true"])
+[data-composer-overlay-floating-ui="true"] [data-fxgpt-ui-customizer-hidden] {
+  display: none !important;
+}
+
+/* User-selected elements. No edits to the site's own styles. */
+[data-fxgpt-picked-v2] { display: none !important; }

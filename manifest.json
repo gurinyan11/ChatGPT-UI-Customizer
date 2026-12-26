@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT UI Customizer",
+  "version": "0.2.3",
+  "description": "ChatGPTの＋メニューを整理し、選んだ画面要素をタップで非表示にします。アプリ誘導で「ウェブ版で続ける」を自動選択します。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chatgpt-ui-customizer@gurinyan11",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "action": {
+    "default_title": "ChatGPT UI Customizer",
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "rules.js",
+        "content.js",
+        "web-prompt.js",
+        "picker.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

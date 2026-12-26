@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT UI Customizer</title>
+<link rel="stylesheet" href="popup.css">
+<script src="rules.js" defer></script><script src="popup.js" defer></script>
+</head>
+<body>
+<header><img src="icons/icon.svg" alt="" width="32" height="32"><h1>UI Customizer</h1><small>FxGPT1 · 0.2.3</small></header>
+<main>
+<label class="master"><span>カスタマイズ有効</span><input type="checkbox" id="enabled" disabled></label>
+<p id="status" role="status">設定を読み込み中…</p>
+<section class="pick">
+  <button class="primary" id="start" disabled>非表示項目を選択</button>
+  <p class="note">タップした箇所をすぐに隠します。枠ごと隠すには「範囲調整」で選んで「広く」を押します。</p>
+  <label class="item"><span>タップで作ったルールを一時停止</span><input type="checkbox" id="pause" disabled></label>
+  <details id="history">
+    <summary>非表示ルール <span id="count">0</span></summary>
+    <p class="note">チェックを外すとその項目を再表示します。名前はこの端末で編集できます。</p>
+    <div id="entries"></div>
+  </details>
+</section>
+<label class="item"><span>アプリ誘導で「ウェブ版で続ける」を自動選択</span><input type="checkbox" id="autoWeb" disabled></label>
+<div class="actions"><button id="restore" disabled>標準UIに戻す</button></div>
+<details id="plusPanel">
+<summary>＋メニューの表示項目</summary>
+<fieldset id="options" disabled><div id="groups"></div>
+<section><h2>新規項目の初期設定</h2>
+<label class="item"><span>新規プラグインを非表示</span><input type="checkbox" id="hideNewPlugins"></label>
+<label class="item"><span>新規スキルを非表示</span><input type="checkbox" id="hideNewSkills"></label></section></fieldset>
+<p class="note">プラグインとスキルは＋メニューを開くと検出されます。キーボードで操作中は標準表示に戻ります。</p>
+<button id="reset" disabled>＋メニューを初期設定に戻す</button>
+</details>
+<p class="note">設定はこのブラウザー内の ChatGPT タブで共有します。標準UIに戻してもルールは残ります。</p>
+</main></body></html>
